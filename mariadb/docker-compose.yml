@@ -1,0 +1,13 @@
+services:
+    mariadb:
+        image: mariadb:12-ubi
+        restart: always
+        environment:
+            MARIADB_ROOT_PASSWORD: $DB_PASSWORD
+        ports:
+            - 3308:3306
+        volumes:
+            - mariadb_data:/var/lib/mysql
+volumes:
+    mariadb_data:
+        driver: local

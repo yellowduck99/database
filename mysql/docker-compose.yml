@@ -1,0 +1,17 @@
+services:
+    db:
+        image: mysql:8
+        cap_add:
+            - SYS_NICE
+        restart: always
+        environment:
+            - MYSQL_ROOT_PASSWORD=${MYSQL_ROOT_PASSWORD}
+        ports:
+            - "3306:3306"
+        volumes:
+            - db:/var/lib/mysql
+            - ./my.cnf:/etc/mysql/mysql.conf.d/mysqld.cnf # config mysql server
+        command: ["mysqld", "--lower_case_table_names=1"]
+volumes:
+    db:
+        driver: local
